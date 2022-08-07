@@ -52,16 +52,6 @@ alias kd="kubectl delete"
 function maybe_chmod {
   local perms="$1"
   local path="$2"
-
-  if [ "$(stat -c '%a' "${path}")" == "${perms}" ] ; then
-    return
-  fi
-  sudo chmod "${perms}" "${path}"
-}
-
-function maybe_chmod {
-  local perms="$1"
-  local path="$2"
   if [ "$(stat -c '%a' "${path}")" == "${perms}" ] ; then
     return
   fi
