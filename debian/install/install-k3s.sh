@@ -7,7 +7,7 @@ function install_k3s {
 
   # Given permissions to k3s.yaml
   # See: https://blog.mphomphego.co.za/blog/2021/04/19/note-to-self-error-loading-config-file-k3s.yaml.html
-  sudo chmod 644 /etc/rancher/k3s/k3s.yaml
+  chmod 644 /etc/rancher/k3s/k3s.yaml
 
   # Make it easier to type
   {
