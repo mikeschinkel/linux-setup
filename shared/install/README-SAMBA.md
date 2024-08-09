@@ -8,6 +8,7 @@
 # https://unix.stackexchange.com/questions/134483/why-is-my-ethernet-interface-called-enp0s10-instead-of-eth0
 # https://github.com/systemd/systemd/blob/ccddd104fc95e0e769142af6e1fe1edec5be70a6/src/udev/udev-builtin-net_id.c#L29
 
+```
 function get_fruit_config {
   echo 'min protocol = SMB2'
   echo 'vfs objects = catia fruit streams_xattr'
@@ -39,8 +40,6 @@ function install_samba {
   sed -i -E "/\[global\]/a security = user\nbrowseable = yes" < /etc/samba/smb.conf
   sed -i -E 's/;\s*((read only =) yes/\1 no\nwritable = yes\n$(get_fruit_config)/' /etc/samba/smb.conf
 
-
-
   # /etc/samba/smb.conf
   # interfaces = enp2s0
   # bind interfaces only = yes
@@ -63,9 +62,10 @@ function install_samba {
   smbpasswd -a mikeschinkel
 
 }
-
+```
 #https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html
 
+```
 [global]
 netbios name = NETBIOS_NAME_GOES_HERE
 security = user
@@ -76,10 +76,12 @@ browsable = yes
 read only = no
 writable = yes
 valid users = <username> @<groupname> %S
+```
 
 #https://superuser.com/a/1541328/46038
 #https://www.samba.org/samba/docs/current/man-html/vfs_fruit.8.html
 
+```
 [homes]
 comment = Home Directories
 browseable = yes
@@ -88,13 +90,16 @@ writable = yes
 create mask = 0775
 directory mask = 0775
 valid users = %S
-
+```
 
 https://phoikoi.io/2018/05/15/samba-avahi-bonjour-mac-visible.html
 
 https://superuser.com/a/349699/46038
 
-sudo defaults write /Library/Preferences/com.apple.AppleFileServer guestAccess -bool YES \
-  && sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server AllowGuestAccess -bool YES \
-  && sudo defaults write /Library/Preferences/com.apple.AppleFileServer guestAccess -bool NO \
-  && sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server AllowGuestAccess -bool NO
+```shell
+sudo defaults write "/Library/Preferences/com.apple.AppleFileServer" guestAccess -bool YES \
+  && sudo defaults write "/Library/Preferences/SystemConfiguration/com.apple.smb.server" AllowGuestAccess -bool YES \
+  && sudo defaults write "/Library/Preferences/com.apple.AppleFileServer" guestAccess -bool NO \
+  && sudo defaults write "/Library/Preferences/SystemConfiguration/com.apple.smb.server" AllowGuestAccess -bool NO
+
+```

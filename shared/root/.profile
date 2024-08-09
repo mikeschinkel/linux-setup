@@ -49,25 +49,3 @@ alias kc="kubectl create "
 alias ka="kubectl apply"
 alias kd="kubectl delete"
 
-function maybe_chmod {
-  local perms="$1"
-  local path="$2"
-  if [ "$(stat -c '%a' "${path}")" == "${perms}" ] ; then
-    return
-  fi
-  printf "Before: %s\n" "$(stat -c '%a %n' "${path}")"
-  sudo chmod "${perms}" "${path}"
-  printf "After: %s\n" "$(stat -c '%a' "${path}")"
-}
-
-maybe_chmod 700 .ssh
-
-for f in .ssh/*; do
-  if [[ "${f}" =~ \.pub$ ]]; then
-    # For Public keys
-    maybe_chmod 644 "${f}"
-  else
-    # For Private keys, config and authorized_keys
-    maybe_chmod 600 "${f}"
-  fi
-done

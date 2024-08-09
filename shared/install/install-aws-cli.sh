@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-function install_aws_cli() {
+function install_aws_cli {
   local dir="/tmp/awscliv2"
   local zip="${dir}.zip"
 
@@ -9,10 +9,14 @@ function install_aws_cli() {
     -o "${zip}"
 
   mkdir -p "${dir}"
-  pushd "${dir}" || echo "Failed to create ${dir}"
+  if ! pushd "${dir}" ; then
+  	echo "Failed to create ${dir}"
+  	exit 1
+	fi
   unzip awscliv2.zip
   sudo ./aws/install
-  popd
+  if ! popd ; then
+  	echo "Failed to pop dir"
+	fi
   aws --version
-
 }

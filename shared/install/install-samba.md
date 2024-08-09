@@ -10,12 +10,12 @@
 
 function install_samba {
 
-  sudo apt-get update \
-    && sudo apt-get install --yes \
+  ${SUDO} apt-get update \
+    && ${SUDO} apt-get install --yes \
       samba \
       samba-client \
       samba-common \
-    && sudo apt-get upgrade --yes \
+    && ${SUDO} apt-get upgrade --yes \
       samba \
       samba-client \
       samba-common
@@ -26,21 +26,29 @@ function install_samba {
   # bind interfaces only = yes
   # browseable = yes
 
-  sudo smbpasswd -a mikeschinkel
+  ${SUDO} smbpasswd -a mikeschinkel
 
-  sudo systemctl enable smbd.service
-  sudo systemctl enable nmbd.service
-  sudo systemctl restart smbd.service
-  sudo systemctl restart nmbd.service
-  sudo systemctl status smbd.service
-  sudo systemctl status nmbd.service
+  ${SUDO} systemctl enable smbd.service \
+  && ${SUDO} systemctl enable nmbd.service \
+  && ${SUDO} systemctl restart smbd.service \
+  && ${SUDO} systemctl restart nmbd.service \
+  && ${SUDO} systemctl status smbd.service \
+  && ${SUDO} systemctl status nmbd.service
 
-#  sudo mkdir -p /opt/samba/everyone
-#  sudo groupadd everyone
-#  sudo chgrp everyone /opt/samba/everyone
-#  sudo chmod -R 770 /opt/samba/everyone
-#  sudo usermod -a -G everyone mikeschinkel
-  sudo smbpasswd -a mikeschinkel
+#  ${SUDO} mkdir -p /opt/samba/everyone
+#  ${SUDO} groupadd everyone
+#  ${SUDO} chgrp everyone /opt/samba/everyone
+#  ${SUDO} chmod -R 770 /opt/samba/everyone
+#  ${SUDO} usermod -a -G everyone mikeschinkel
+
+  /usr/sbin/addgroup hpe
+  /usr/sbin/usermod -a -G hpe mikeschinkel
+  /usr/sbin/usermod -a -G hpe root
+  mkdir -p /hpe
+  chgrp hpe /hpe
+  chmod 770 /hpe
+
+
 
 }
 
@@ -77,9 +85,22 @@ create mask = 0775
 directory mask = 0775
 valid users = %S
 
+# See https://docs.fedoraproject.org/en-US/quick-docs/samba/#sharing_a_directory_inside_home
+[hpe]
+comment = HPE directory
+path = /hpe
+browseable = yes
+read only = no
+writable = yes
+public = yes
+create mask = 0755
+directory mask = 0755
+valid users = @hpe
+force group = +hpe
+
 
 https://phoikoi.io/2018/05/15/samba-avahi-bonjour-mac-visible.html
 
 https://superuser.com/a/349699/46038
 defaults write /Library/Preferences/com.apple.AppleFileServer guestAccess -bool NO
-sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server AllowGuestAccess -bool NO
+${SUDO} defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server AllowGuestAccess -bool NO
