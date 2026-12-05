@@ -1,0 +1,12 @@
+{
+  "name": "linux-setup",
+  "label": "Linux Setup",
+  "description": "Repo containing setup for Debian, Ununtu, etc.",
+  "language": "bash",
+  "status": "active",
+  "identity": "69fcc20f44cf464d04d44863d40a8c9225c6c40b",
+  "dependencies": [],
+  "documents": {
+    "rules": []
+  }
+}
