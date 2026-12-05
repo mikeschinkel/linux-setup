@@ -7,5 +7,6 @@ function apt_get_install {
       git \
       unzip \
       make \
-      sharutils
+      sharutils \
+      resolvconf
 }
